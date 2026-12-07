@@ -11,8 +11,8 @@
   Status lines are APPENDED to ..\_shared\GPU_SCHEDULE.md (IN USE / DONE / FAILED rows for Paper A) and to logs\p4_queue.log.
   The runner never kills any process. A lock file (logs\p4_queue.lock) prevents a second copy.
 
-  Start (from any folder):
-    powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Shlok\Downloads\Sustainable Computing papers\paper_A\src\run_p4_queue.ps1"
+  Start (from the paper_A folder):
+    powershell -NoProfile -ExecutionPolicy Bypass -File ".\src\run_p4_queue.ps1"
   Optional: -MinFreeGB 6 -MaxCommitPct 85 -StableMinutes 5 -PollSeconds 30
 #>
 param(

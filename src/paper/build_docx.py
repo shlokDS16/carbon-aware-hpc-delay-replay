@@ -500,10 +500,22 @@ def frontmatter(t):
         a1, _ = group(t, au.end() - 1)
         auts.append(re.sub(r"\\corref\{[^}]*\}", "*", a1))
     aut = ", ".join(auts)
+    # affiliation: classic \address{...} or elsarticle key-value \affiliation{organization=..., city=..., ...}
     ad = re.search(r"\\address\[[^\]]*\]\{", t)
-    addr, _ = group(t, ad.end() - 1)
+    if ad:
+        addr, _ = group(t, ad.end() - 1)
+    else:
+        af = re.search(r"\\affiliation\[[^\]]*\]\{", t)
+        raw, _ = group(t, af.end() - 1)
+        kv = dict((k.strip(), v.strip()) for k, v in re.findall(r"(\w+)\s*=\s*\{([^}]*)\}", raw))
+        addr = ", ".join(kv[k] for k in ("organization", "addressline", "city", "postcode", "state", "country") if kv.get(k))
     ct = re.search(r"\\cortext\[[^\]]*\]\{", t)
     cort, _ = group(t, ct.end() - 1)
+    # e-mail addresses (\ead{...}), in author order; the corresponding author is the one marked with *
+    eads = [group(t, m.end() - 1)[0] for m in re.finditer(r"\\ead\{", t)]
+    if eads:
+        pairs = ["%s (%s)" % (e, re.sub(r"\*", "", a).strip()) for a, e in zip(auts, eads)]
+        cort = (cort.rstrip(". ") + ". " if cort else "") + "E-mail addresses: " + ", ".join(pairs) + "."
     ab = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", t, re.S).group(1).strip()
     hl = re.search(r"\\begin\{highlights\}(.*?)\\end\{highlights\}", t, re.S).group(1).strip()
     kw = re.search(r"\\begin\{keyword\}(.*?)\\end\{keyword\}", t, re.S).group(1).strip()

@@ -12,7 +12,7 @@
   Lock file logs\x9_queue.lock prevents a second copy.
 
   Start (same switches and defaults as the P4x queue):
-    powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Shlok\Downloads\Sustainable Computing papers\paper_A\src\run_x9_queue.ps1" -AllowPaperB -IgnoreTrainPy -Workers 2 -Threads 10
+    powershell -NoProfile -ExecutionPolicy Bypass -File ".\src\run_x9_queue.ps1" -AllowPaperB -IgnoreTrainPy -Workers 2 -Threads 10
   Optional: -MinFreeGB 5 -MaxCommitPct 90 -StableMinutes 5 -PollSeconds 30 -MaxTraceMinutes 45 -DryRun -SkipQueueWait
 #>
 param(

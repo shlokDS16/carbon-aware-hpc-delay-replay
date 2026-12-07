@@ -326,7 +326,9 @@ def fix_tables(body, meta, stats):
                     row.insert(1 if row.find(q("w:tblPrEx")) is not None else 0, trPr)
                 if trPr.find(q("w:cantSplit")) is None:
                     trPr.insert(0, etree.Element(q("w:cantSplit")))
-                if ri < len(rows) - 1:
+                # algorithm tables may break across pages (no big white gap): keep only the first two and the last two rows together
+                keep_row = (ri < len(rows) - 1) and (md["kind"] != "alg" and len(rows) < 12 or ri < 2 or ri >= len(rows) - 3)
+                if keep_row:
                     for p in row.iter(q("w:p")):
                         ppr = p.find(q("w:pPr"))
                         if ppr is None:
@@ -383,6 +385,57 @@ def fix_tables(body, meta, stats):
                 col += span
 
 
+FLOAT_FIGS = {"Figure 1.": 1, "Figure 9.": 1, "Figure 11.": 1, "Figure 12.": 2}   # caption prefix -> number of body paragraphs the figure moves behind (typesetter float: text fills the gap)
+
+
+SKIP_TABLES = {"Figure 12."}   # these may float past a table block (kept whole, same section)
+
+
+def float_figures(body, stats):
+    """Move a (figure paragraph + caption) pair behind the next n body-text paragraphs of the same section so text fills the page gap.
+    The pair never crosses a heading, table or another figure, and never moves before its first reference."""
+    moved = []
+    for prefix, n in FLOAT_FIGS.items():
+        for cap in body.iter(q("w:p")):
+            st = cap.find(q("w:pPr") + "/" + q("w:pStyle"))
+            txt = "".join(x.text or "" for x in cap.iter(q("w:t")))
+            if st is not None and st.get(q("w:val")) == "ImageCaption" and txt.startswith(prefix):
+                break
+        else:
+            continue
+        fig = cap.getprevious()
+        if fig is None or fig.find(".//{http://schemas.openxmlformats.org/drawingml/2006/main}blip") is None:
+            continue
+        anchor = cap
+        k = 0
+        nxt = cap.getnext()
+        while k < n:
+            while nxt is not None and nxt.tag in (q("w:bookmarkStart"), q("w:bookmarkEnd")):
+                nxt = nxt.getnext()
+            if nxt is not None and nxt.tag != q("w:p") and nxt.tag != q("w:tbl"):
+                break
+            if nxt is not None and (nxt.tag == q("w:tbl") or not "".join(x.text or "" for x in nxt.iter(q("w:t"))).strip()
+                                    or (nxt.find(q("w:pPr") + "/" + q("w:pStyle")) is not None
+                                        and nxt.find(q("w:pPr") + "/" + q("w:pStyle")).get(q("w:val")) in ("TableCaption", "Compact"))
+                                    ) and prefix in SKIP_TABLES:
+                nxt = nxt.getnext()
+                continue
+            if nxt is None or nxt.tag != q("w:p"):
+                break
+            sty = nxt.find(q("w:pPr") + "/" + q("w:pStyle"))
+            sty = sty.get(q("w:val")) if sty is not None else ""
+            if sty not in ("BodyText", "FirstParagraph") or nxt.find(".//" + q("w:drawing")) is not None:
+                break
+            anchor = nxt
+            nxt = nxt.getnext()
+            k += 1
+        if k:
+            anchor.addnext(cap)
+            anchor.addnext(fig)
+            moved.append((prefix, k))
+    stats["figures_floated"] = moved
+
+
 def fix_text(root, stats):
     n_dash = 0
     for t in root.iter(q("w:t"), q("m:t")):
@@ -414,6 +467,7 @@ def post(raw, out, meta, title):
             body = root.find(q("w:body"))
             fix_equations(body, stats)
             fix_tables(body, meta, stats)
+            float_figures(body, stats)
             fix_text(root, stats)
             data = etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
         elif item.filename in ("word/footnotes.xml", "word/endnotes.xml", "word/comments.xml"):

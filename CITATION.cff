@@ -1,20 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "History-based runtime estimates raise the modeled carbon savings of forecast-guided HPC batch scheduling (code and result ledgers)"
+title: "Runtime estimation and carbon forecasting in carbon-aware delay scheduling of HPC batch jobs (code and result ledgers)"
 type: software
 authors:
   - family-names: "Goenka"
-    given-names: "Shlok Kumar"
+    given-names: "Shlok"
     affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, India"
-  - family-names: "N"
-    given-names: "Balaji"
+  - family-names: "Khekare"
+    given-names: "Ganesh"
+    email: "ganesh.khekare@vit.ac.in"
     affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, India"
-  - family-names: "G N"
-    given-names: "Balaji"
-    affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, India"
-version: "1.0.0"
-date-released: "2026-11-12"
-doi: "10.5281/zenodo.24152932"
+version: "1.1.0"
+date-released: "2026-12-07"
 license:
   - MIT
   - CC-BY-4.0

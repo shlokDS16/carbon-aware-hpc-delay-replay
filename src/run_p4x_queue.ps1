@@ -12,7 +12,7 @@
   logs\p4x_queue.log. The runner never kills any process. Lock file logs\p4x_queue.lock prevents a second copy.
 
   Start (same switches and defaults as the restarted P4 queue):
-    powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Shlok\Downloads\Sustainable Computing papers\paper_A\src\run_p4x_queue.ps1" -AllowPaperB -IgnoreTrainPy -Workers 2 -Threads 10
+    powershell -NoProfile -ExecutionPolicy Bypass -File ".\src\run_p4x_queue.ps1" -AllowPaperB -IgnoreTrainPy -Workers 2 -Threads 10
   Optional: -MinFreeGB 5 -MaxCommitPct 90 -StableMinutes 5 -PollSeconds 30 -DryRun -SkipP4Wait
 #>
 param(

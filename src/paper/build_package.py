@@ -23,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -83,6 +84,9 @@ def build_docx():
     r = run([sys.executable, os.path.join(HERE, "build_docx.py"), "main"], cwd=ROOT)
     log("build_docx rc=%d %s" % (r.returncode, r.stdout.strip().splitlines()[-1:] or r.stderr[-300:]))
     checks["build_docx_rc"] = r.returncode
+    if r.returncode:
+        # never fall back to an older manuscript.docx (added 2026-11-12 after a stale copy slipped through)
+        sys.exit("build_docx.py failed (rc=%d); package not built. See its output above." % r.returncode)
     r = run([sys.executable, os.path.join(HERE, "verify_docx.py")], cwd=ROOT)
     fails = [l for l in r.stdout.splitlines() if l.startswith("FAIL")]
     checks["verify_docx_rc"] = r.returncode
@@ -269,10 +273,24 @@ def archive():
     os.makedirs(ad, exist_ok=True)
     zp = os.path.join(ad, "paper_A_repro.zip")
     n = 0
+    sums = []
+    # v1.0.1: no absolute local paths in archived text (pip-freeze wheel URLs, usage lines); fail on leftovers
+    abs_path = re.compile(r"(?:file:///)?[A-Za-z]:[\\/]Users[\\/][^\s\"'#)]*")
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         def add(p, arc):
             nonlocal n
-            z.write(p, "paper_A_repro/" + arc.replace("\\", "/"))
+            name = "paper_A_repro/" + arc.replace("\\", "/")
+            with open(p, "rb") as fh:
+                data = fh.read()
+            if p.endswith((".md", ".txt", ".py", ".ps1", ".sh", ".cff", ".csl")):
+                txt = data.decode("utf-8")
+                txt = abs_path.sub("<local path>", txt)
+                if arc in ("README.md", "CITATION.cff", "LICENSE", "LICENSE-DATA") and "[OWNER" in txt:
+                    sys.exit("archive: owner placeholder left in %s" % arc)
+                data = txt.encode("utf-8")
+            z.writestr(zipfile.ZipInfo(name, date_time=time.localtime(os.path.getmtime(p))[:6]), data,
+                       compress_type=zipfile.ZIP_DEFLATED)
+            sums.append("%s  %s" % (hashlib.sha256(data).hexdigest(), name[len("paper_A_repro/"):]))
             n += 1
         for d, dirs, fs in os.walk(os.path.join(ROOT, "src")):
             dirs[:] = [x for x in dirs if x != "__pycache__"]
@@ -296,10 +314,14 @@ def archive():
             p = os.path.join(PAPER, f)
             if os.path.isfile(p):
                 add(p, "paper/" + f)
-        for f in ("LICENSE", "CITATION.cff", "README.md"):
+        for f in ("LICENSE", "LICENSE-DATA", "CITATION.cff", "README.md"):
             p = os.path.join(SUB, "repo_files", f)
             if os.path.isfile(p):
                 add(p, f)
+            else:
+                sys.exit("archive: missing repo file %s" % f)
+        z.writestr("paper_A_repro/SHA256SUMS.txt", "\n".join(sorted(sums, key=lambda s: s.split("  ", 1)[1])) + "\n")
+        n += 1
     checks["archive"] = {"files": n, "bytes": os.path.getsize(zp), "sha256": sha256(zp)}
     log("archive %s: %d files, %d bytes" % (zp, n, os.path.getsize(zp)))
 
