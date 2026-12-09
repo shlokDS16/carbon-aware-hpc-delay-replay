@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Runtime estimation and carbon forecasting in carbon-aware delay scheduling of HPC batch jobs (code and result ledgers)"
+title: "Carbon-aware scheduling of HPC batch jobs under runtime uncertainty, imperfect carbon signals and finite capacity (code and result ledgers)"
 type: software
 authors:
   - family-names: "Goenka"

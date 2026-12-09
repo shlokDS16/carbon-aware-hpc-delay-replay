@@ -1,6 +1,6 @@
 # Carbon-aware delay scheduling of HPC batch jobs: replay code, ledgers and pre-registration
 
-Code and small result files for the manuscript "Runtime estimation and carbon forecasting in carbon-aware delay scheduling of HPC batch jobs" (manuscript under review).
+Code and small result files for the manuscript "Carbon-aware scheduling of HPC batch jobs under runtime uncertainty, imperfect carbon signals and finite capacity" (manuscript under review).
 The raw data are not included. Licences of the inputs: EIA-930 (U.S. Energy Information Administration, public domain), PM100 and F-DATA
 (CC BY 4.0), KIT ForHLR II workload log (Parallel Workloads Archive; citation request, see the manuscript).
 

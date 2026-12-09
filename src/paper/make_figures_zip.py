@@ -28,8 +28,8 @@ PINS = ["matplotlib==3.10.8", "numba==0.64.0", "numpy==2.4.2", "pandas==2.3.3", 
 
 README = """# Figures of the manuscript: plotting code
 
-Plotting code for the 14 figures of "Runtime estimates and carbon signals in carbon-aware delay scheduling of HPC
-batch jobs" (under review). Authors: Shlok Goenka and Ganesh Khekare (corresponding author, ganesh.khekare@vit.ac.in),
+Plotting code for the 14 figures of "Carbon-aware scheduling of HPC batch jobs under runtime uncertainty, imperfect
+carbon signals and finite capacity" (under review). Authors: Shlok Goenka and Ganesh Khekare (corresponding author, ganesh.khekare@vit.ac.in),
 Vellore Institute of Technology, Vellore, India.
 
 ## Run

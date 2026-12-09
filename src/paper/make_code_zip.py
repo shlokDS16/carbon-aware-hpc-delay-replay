@@ -29,8 +29,8 @@ PINS = ["lightgbm==4.7.0", "matplotlib==3.10.8", "numpy==2.4.2", "openpyxl==3.1.
 
 README = """# Carbon-aware delay scheduling of HPC batch jobs: replay code
 
-Python code for the manuscript "Runtime estimates and carbon signals in carbon-aware delay scheduling of HPC batch
-jobs" (under review). Authors: Shlok Goenka and Ganesh Khekare (corresponding author, ganesh.khekare@vit.ac.in),
+Python code for the manuscript "Carbon-aware scheduling of HPC batch jobs under runtime uncertainty, imperfect
+carbon signals and finite capacity" (under review). Authors: Shlok Goenka and Ganesh Khekare (corresponding author, ganesh.khekare@vit.ac.in),
 School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, India.
 
 ## Requirements
