@@ -1,0 +1,111 @@
+2026-12-09 16:10:51 plan md5 504c99773932430335db30525414eb00; free RAM 9.07 GB; workers 3
+2026-12-09 16:10:51 PM100: 10 episodes of 11 candidates; load 385.4 nodes; caps {'inf': None, 'real': 980, 'r0.50': 771, 'r0.70': 551, 'r0.80': 482, 'r0.90': 429}; jobs per episode [9466, 15664, 11258, 20823, 19584, 7590, 15364, 22176, 17622, 35571]
+2026-12-09 16:10:53 PM100: run-now queues done (2 s)
+2026-12-09 16:10:53 PM100: 42 of 42 BAs to run; free RAM 8.95 GB
+2026-12-09 16:11:08 PM100 AVA: 13 s, 90 C=inf checks; free RAM 8.33 GB
+2026-12-09 16:11:08 PM100 AZPS: 13 s, 90 C=inf checks; free RAM 8.28 GB
+2026-12-09 16:11:08 PM100 AECI: 14 s, 90 C=inf checks; free RAM 8.25 GB
+2026-12-09 16:11:21 PM100 BANC: 13 s, 90 C=inf checks; free RAM 8.29 GB
+2026-12-09 16:11:21 PM100 CISO: 13 s, 90 C=inf checks; free RAM 8.27 GB
+2026-12-09 16:11:21 PM100 BPAT: 13 s, 90 C=inf checks; free RAM 8.22 GB
+2026-12-09 16:11:34 PM100 CPLE: 13 s, 90 C=inf checks; free RAM 8.24 GB
+2026-12-09 16:11:34 PM100 DUK: 13 s, 90 C=inf checks; free RAM 8.20 GB
+2026-12-09 16:11:35 PM100 ERCO: 13 s, 90 C=inf checks; free RAM 8.14 GB
+2026-12-09 16:11:46 PM100 FMPP: 13 s, 90 C=inf checks; free RAM 8.24 GB
+2026-12-09 16:11:47 PM100 FPC: 13 s, 90 C=inf checks; free RAM 8.26 GB
+2026-12-09 16:11:47 PM100 FPL: 13 s, 90 C=inf checks; free RAM 8.15 GB
+2026-12-09 16:11:59 PM100 GRID: 13 s, 90 C=inf checks; free RAM 8.25 GB
+2026-12-09 16:12:00 PM100 GVL: 13 s, 90 C=inf checks; free RAM 8.20 GB
+2026-12-09 16:12:00 PM100 IID: 13 s, 90 C=inf checks; free RAM 8.06 GB
+2026-12-09 16:12:12 PM100 IPCO: 13 s, 90 C=inf checks; free RAM 8.21 GB
+2026-12-09 16:12:12 PM100 ISNE: 13 s, 90 C=inf checks; free RAM 8.22 GB
+2026-12-09 16:12:13 PM100 JEA: 13 s, 90 C=inf checks; free RAM 8.17 GB
+2026-12-09 16:12:25 PM100 LDWP: 13 s, 90 C=inf checks; free RAM 8.20 GB
+2026-12-09 16:12:25 PM100 LGEE: 13 s, 90 C=inf checks; free RAM 8.20 GB
+2026-12-09 16:12:26 PM100 MISO: 13 s, 90 C=inf checks; free RAM 8.14 GB
+2026-12-09 16:12:38 PM100 NEVP: 13 s, 90 C=inf checks; free RAM 8.21 GB
+2026-12-09 16:12:38 PM100 NWMT: 13 s, 90 C=inf checks; free RAM 8.23 GB
+2026-12-09 16:12:39 PM100 NYIS: 13 s, 90 C=inf checks; free RAM 8.05 GB
+2026-12-09 16:12:50 PM100 PACE: 13 s, 90 C=inf checks; free RAM 8.21 GB
+2026-12-09 16:12:51 PM100 PACW: 13 s, 90 C=inf checks; free RAM 8.20 GB
+2026-12-09 16:12:52 PM100 PGE: 13 s, 90 C=inf checks; free RAM 8.11 GB
+2026-12-09 16:13:03 PM100 PJM: 13 s, 90 C=inf checks; free RAM 8.12 GB
+2026-12-09 16:13:04 PM100 PNM: 13 s, 90 C=inf checks; free RAM 8.08 GB
+2026-12-09 16:13:05 PM100 PSCO: 13 s, 90 C=inf checks; free RAM 8.03 GB
+2026-12-09 16:13:16 PM100 SC: 13 s, 90 C=inf checks; free RAM 8.18 GB
+2026-12-09 16:13:16 PM100 PSEI: 13 s, 90 C=inf checks; free RAM 8.19 GB
+2026-12-09 16:13:17 PM100 SCEG: 13 s, 90 C=inf checks; free RAM 8.02 GB
+2026-12-09 16:13:29 PM100 SEC: 13 s, 90 C=inf checks; free RAM 8.21 GB
+2026-12-09 16:13:29 PM100 SOCO: 13 s, 90 C=inf checks; free RAM 8.18 GB
+2026-12-09 16:13:29 PM100 SPA: 12 s, 90 C=inf checks; free RAM 8.15 GB
+2026-12-09 16:13:42 PM100 SWPP: 13 s, 90 C=inf checks; free RAM 8.21 GB
+2026-12-09 16:13:42 PM100 SRP: 13 s, 90 C=inf checks; free RAM 8.21 GB
+2026-12-09 16:13:42 PM100 TEPC: 13 s, 90 C=inf checks; free RAM 8.28 GB
+2026-12-09 16:13:55 PM100 TIDC: 13 s, 90 C=inf checks; free RAM 8.30 GB
+2026-12-09 16:13:55 PM100 TVA: 13 s, 90 C=inf checks; free RAM 8.34 GB
+2026-12-09 16:13:55 PM100 WALC: 13 s, 90 C=inf checks; free RAM 8.38 GB
+2026-12-09 16:13:55 PM100: done in 3.1 min
+2026-12-09 16:13:55 KIT_FH2: 10 episodes of 41 candidates; load 732.3 nodes; caps {'inf': None, 'real': 1173, 'r0.50': 1465, 'r0.70': 1047, 'r0.80': 916, 'r0.90': 814}; jobs per episode [942, 386, 542, 1865, 3223, 4616, 5224, 3263, 3866, 11568]
+2026-12-09 16:13:55 KIT_FH2: run-now queues done (0 s)
+2026-12-09 16:13:55 KIT_FH2: 42 of 42 BAs to run; free RAM 8.36 GB
+2026-12-09 16:13:57 KIT_FH2 AZPS: 2 s, 90 C=inf checks; free RAM 8.33 GB
+2026-12-09 16:13:57 KIT_FH2 AECI: 2 s, 90 C=inf checks; free RAM 8.32 GB
+2026-12-09 16:13:57 KIT_FH2 AVA: 2 s, 90 C=inf checks; free RAM 8.31 GB
+2026-12-09 16:13:59 KIT_FH2 CISO: 2 s, 90 C=inf checks; free RAM 8.30 GB
+2026-12-09 16:13:59 KIT_FH2 BPAT: 2 s, 90 C=inf checks; free RAM 8.29 GB
+2026-12-09 16:13:59 KIT_FH2 BANC: 2 s, 90 C=inf checks; free RAM 8.29 GB
+2026-12-09 16:14:01 KIT_FH2 CPLE: 2 s, 90 C=inf checks; free RAM 8.19 GB
+2026-12-09 16:14:01 KIT_FH2 ERCO: 2 s, 90 C=inf checks; free RAM 8.20 GB
+2026-12-09 16:14:01 KIT_FH2 DUK: 2 s, 90 C=inf checks; free RAM 8.19 GB
+2026-12-09 16:14:03 KIT_FH2 FMPP: 2 s, 90 C=inf checks; free RAM 8.19 GB
+2026-12-09 16:14:03 KIT_FH2 FPC: 2 s, 90 C=inf checks; free RAM 8.17 GB
+2026-12-09 16:14:03 KIT_FH2 FPL: 2 s, 90 C=inf checks; free RAM 8.17 GB
+2026-12-09 16:14:05 KIT_FH2 GRID: 2 s, 90 C=inf checks; free RAM 8.14 GB
+2026-12-09 16:14:05 KIT_FH2 GVL: 2 s, 90 C=inf checks; free RAM 8.18 GB
+2026-12-09 16:14:05 KIT_FH2 IID: 2 s, 90 C=inf checks; free RAM 8.18 GB
+2026-12-09 16:14:07 KIT_FH2 IPCO: 2 s, 90 C=inf checks; free RAM 8.25 GB
+2026-12-09 16:14:07 KIT_FH2 ISNE: 2 s, 90 C=inf checks; free RAM 8.22 GB
+2026-12-09 16:14:07 KIT_FH2 JEA: 2 s, 90 C=inf checks; free RAM 8.23 GB
+2026-12-09 16:14:09 KIT_FH2 LDWP: 2 s, 90 C=inf checks; free RAM 8.15 GB
+2026-12-09 16:14:09 KIT_FH2 LGEE: 2 s, 90 C=inf checks; free RAM 8.22 GB
+2026-12-09 16:14:09 KIT_FH2 MISO: 2 s, 90 C=inf checks; free RAM 8.22 GB
+2026-12-09 16:14:11 KIT_FH2 NEVP: 2 s, 90 C=inf checks; free RAM 8.16 GB
+2026-12-09 16:14:11 KIT_FH2 NWMT: 2 s, 90 C=inf checks; free RAM 8.19 GB
+2026-12-09 16:14:11 KIT_FH2 NYIS: 2 s, 90 C=inf checks; free RAM 8.21 GB
+2026-12-09 16:14:12 KIT_FH2 PACE: 2 s, 90 C=inf checks; free RAM 8.10 GB
+2026-12-09 16:14:13 KIT_FH2 PACW: 2 s, 90 C=inf checks; free RAM 8.16 GB
+2026-12-09 16:14:13 KIT_FH2 PGE: 2 s, 90 C=inf checks; free RAM 8.10 GB
+2026-12-09 16:14:14 KIT_FH2 PJM: 2 s, 90 C=inf checks; free RAM 8.04 GB
+2026-12-09 16:14:15 KIT_FH2 PNM: 2 s, 90 C=inf checks; free RAM 8.17 GB
+2026-12-09 16:14:15 KIT_FH2 PSCO: 2 s, 90 C=inf checks; free RAM 8.17 GB
+2026-12-09 16:14:16 KIT_FH2 PSEI: 2 s, 90 C=inf checks; free RAM 8.10 GB
+2026-12-09 16:14:17 KIT_FH2 SCEG: 2 s, 90 C=inf checks; free RAM 8.12 GB
+2026-12-09 16:14:17 KIT_FH2 SC: 2 s, 90 C=inf checks; free RAM 8.12 GB
+2026-12-09 16:14:18 KIT_FH2 SEC: 2 s, 90 C=inf checks; free RAM 8.05 GB
+2026-12-09 16:14:19 KIT_FH2 SPA: 2 s, 90 C=inf checks; free RAM 8.11 GB
+2026-12-09 16:14:19 KIT_FH2 SOCO: 2 s, 90 C=inf checks; free RAM 8.10 GB
+2026-12-09 16:14:20 KIT_FH2 SRP: 2 s, 90 C=inf checks; free RAM 7.95 GB
+2026-12-09 16:14:20 KIT_FH2 SWPP: 2 s, 90 C=inf checks; free RAM 8.05 GB
+2026-12-09 16:14:20 KIT_FH2 TEPC: 2 s, 90 C=inf checks; free RAM 8.05 GB
+2026-12-09 16:14:22 KIT_FH2 TIDC: 2 s, 90 C=inf checks; free RAM 8.00 GB
+2026-12-09 16:14:22 KIT_FH2 WALC: 2 s, 90 C=inf checks; free RAM 8.12 GB
+2026-12-09 16:14:22 KIT_FH2 TVA: 2 s, 90 C=inf checks; free RAM 8.12 GB
+2026-12-09 16:14:22 KIT_FH2: done in 0.5 min
+2026-12-09 16:14:30 FDATA: 9 episodes of 9 candidates; load 79202.8 nodes; caps {'inf': None, 'real': 158976, 'r0.50': 158406, 'r0.70': 113147, 'r0.80': 99004, 'r0.90': 88004}; jobs per episode [50385, 56851, 453419, 355467, 217100, 522786, 375289, 304846, 365479]
+2026-12-09 16:16:06 FDATA: run-now queues done (104 s)
+2026-12-09 16:16:06 FDATA: 14 of 14 BAs to run; free RAM 7.27 GB
+2026-12-09 16:32:38 FDATA BANC: 991 s, 81 C=inf checks; free RAM 7.65 GB
+2026-12-09 16:32:38 FDATA CPLE: 991 s, 81 C=inf checks; free RAM 7.63 GB
+2026-12-09 16:32:43 FDATA AECI: 996 s, 81 C=inf checks; free RAM 7.49 GB
+2026-12-09 16:47:31 FDATA GRID: 893 s, 81 C=inf checks; free RAM 7.76 GB
+2026-12-09 16:47:55 FDATA FMPP: 917 s, 81 C=inf checks; free RAM 7.12 GB
+2026-12-09 16:48:04 FDATA IPCO: 921 s, 81 C=inf checks; free RAM 7.30 GB
+2026-12-09 17:03:02 FDATA LDWP: 930 s, 81 C=inf checks; free RAM 7.07 GB
+2026-12-09 17:03:35 FDATA PACE: 931 s, 81 C=inf checks; free RAM 6.74 GB
+2026-12-09 17:03:37 FDATA NEVP: 941 s, 81 C=inf checks; free RAM 6.77 GB
+2026-12-09 17:23:32 FDATA PJM: 1230 s, 81 C=inf checks; free RAM 8.18 GB
+2026-12-09 17:24:34 FDATA SEC: 1257 s, 81 C=inf checks; free RAM 8.92 GB
+2026-12-09 17:24:36 FDATA PSEI: 1261 s, 81 C=inf checks; free RAM 9.04 GB
+2026-12-09 17:37:13 FDATA SRP: 821 s, 81 C=inf checks; free RAM 9.21 GB
+2026-12-09 17:38:30 FDATA TIDC: 835 s, 81 C=inf checks; free RAM 9.46 GB
+2026-12-09 17:38:30 FDATA: done in 84.1 min

@@ -29,7 +29,7 @@ PINS = ["lightgbm==4.7.0", "matplotlib==3.10.8", "numpy==2.4.2", "openpyxl==3.1.
 
 README = """# Carbon-aware delay scheduling of HPC batch jobs: replay code
 
-Python code for the manuscript "Runtime estimation and carbon forecasting in carbon-aware delay scheduling of HPC batch
+Python code for the manuscript "Runtime estimates and carbon signals in carbon-aware delay scheduling of HPC batch
 jobs" (under review). Authors: Shlok Goenka and Ganesh Khekare (corresponding author, ganesh.khekare@vit.ac.in),
 School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, India.
 
@@ -50,6 +50,7 @@ Python 3.14 and the packages in `requirements.txt` (`pip install -r requirements
 | replay simulation | `src/simulate.py` (core in `src/simcore.py`) |
 | inference (block bootstrap, Holm, Shapley split) | `src/analyze.py`, `src/posthoc_inference.py`, `src/posthoc_arm_sync.py`, `src/posthoc_impact.py` |
 | secondary and robustness analyses | `src/secondary.py`, `src/sens_*.py` (tests: `src/sens_smoke_tests.py`, `src/sens_x_tests.py`) |
+| capacity-aware replay (batch queue, EASY backfilling; Figure 14) | `src/cap_sim.py` (core in `src/cap_core.py`) |
 | figures | `src/figures.py` |
 | ledger rebuild check | `src/rebuild_ledgers.py` |
 

@@ -102,11 +102,11 @@ def main():
     blips = doc.findall(".//a:blip", ns)
     embeds = {b.get("{%s}embed" % R) for b in blips}
     media = [n for n in z.namelist() if n.startswith("word/media/")]
-    check("figures_embedded", len(blips) == 13 and len(embeds) == 13, "%d drawings, %d distinct images, %d media files" % (len(blips), len(embeds), len(media)))
+    check("figures_embedded", len(blips) == 14 and len(embeds) == 14, "%d drawings, %d distinct images, %d media files" % (len(blips), len(embeds), len(media)))
     caps_f = [ptext(p) for p in paras if re.match(r"\s*Figure \d+\.", ptext(p))]
     caps_t = [ptext(p) for p in paras if re.match(r"\s*Table \d+\.", ptext(p))]
     caps_a = [ptext(p) for p in paras if re.match(r"\s*Algorithm \d+\.", ptext(p))]
-    check("figure_captions", len(caps_f) == 13, "%d figure caption paragraphs" % len(caps_f))
+    check("figure_captions", len(caps_f) == 14, "%d figure caption paragraphs" % len(caps_f))
     check("table_captions", len(caps_t) >= 6, "%d table caption paragraphs, %d algorithm captions" % (len(caps_t), len(caps_a)))
 
     # hyperlinks

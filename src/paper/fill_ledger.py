@@ -38,7 +38,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 LEDGER_FILES = ["ledger_TEST.csv", "ledger_TEST_nearlimit.csv", "ledger_TEST_secondary.csv", "ledger_DEV.csv",
-                "ledger_TEST_posthoc.csv", "ledger_data.csv"]          # plus ledger_TEST_sens_*.csv (glob)
+                "ledger_TEST_posthoc.csv", "ledger_data.csv", "ledger_TEST_cap.csv"]          # plus ledger_TEST_sens_*.csv (glob)
 LEDGER_COLS = ["file", "line", "placeholder", "key", "fmt", "rendered", "source_file_row"]
 
 PH_RE = re.compile(r"<<([^<>\n]+?)>>")

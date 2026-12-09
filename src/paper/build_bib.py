@@ -55,6 +55,13 @@ EXTRA = [
     dict(key="ghg_scope2", kind="web", url="https://ghgprotocol.org/scope_2_guidance", title_has="Scope 2",
          author="{Greenhouse Gas Protocol}", title="{GHG} Protocol Scope 2 Guidance: An amendment to the {GHG} Protocol Corporate Standard", year="2015",
          tie="location-based accounting convention; Method 4.6 and Discussion 6.4"),
+    # revision 4 (capacity-aware replay, research/P5_PLAN_REV4.md); DOIs checked on Crossref 2026-12-09
+    dict(key="lifka1995", kind="doi", doi="10.1007/3-540-60153-8_35", tie="EASY backfilling; Method, capacity-aware replay"),
+    dict(key="borghesi2023m100", kind="doi", doi="10.1038/s41597-023-02174-3",
+         tie="Marconi100 has 980+ compute nodes; Method, capacity-aware replay"),
+    dict(key="riken_fugaku", kind="web", url="https://www.r-ccs.riken.jp/en/fugaku/about/", title_has="Fugaku",
+         author="{RIKEN Center for Computational Science}", title="About {Fugaku}", year="",
+         tie="Fugaku has 158,976 nodes; Method, capacity-aware replay"),
 ]
 
 

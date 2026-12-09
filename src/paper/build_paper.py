@@ -38,7 +38,7 @@ PLACE = {
     "03_data": ["fig:grids", "fig:walltime", "tab:data"],
     "04_method": ["fig:example", "tab:arms"],
     "05_results": ["fig:forecast", "fig:savings", "tab:confirm", "fig:runtimex", "fig:shapley", "fig:slack", "fig:ba",
-                   "fig:explain", "tab:secondary", "fig:robust", "tab:robust", "fig:frozen"],
+                   "fig:explain", "tab:secondary", "fig:robust", "tab:robust", "fig:frozen", "fig:capacity"],
 }
 
 HIGHLIGHT_MAX = 85

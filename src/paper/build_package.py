@@ -32,7 +32,7 @@ SUB = os.path.join(ROOT, "submission")
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 WM = os.path.join(os.path.expanduser("~"), ".claude", "skills", "hidden-unicode", "scripts", "wm.ps1")
-NFIG = 13
+NFIG = 14
 checks = {}
 
 
@@ -379,7 +379,7 @@ GitHub link, AI-declaration scope, funding, CRediT).
 | `manuscript.pdf` | LaTeX PDF of the same text (reading copy; PDF is not accepted as the source file) |
 | `latex_source.zip` | Source files, if the system asks for LaTeX (class `elsarticle`, `BUILD.txt` inside) |
 | `highlights.docx` | Highlights (separate editable file; 3 to 5 bullets, at most 85 characters each) |
-| `Figure_1` to `Figure_13` (`.png` 300 dpi, `.pdf` vector) | Figures, one file each |
+| `Figure_1` to `Figure_14` (`.png` 300 dpi, `.pdf` vector) | Figures, one file each |
 | `supplementary.pdf` | Supplementary material |
 | `cover_letter.docx` | Cover letter |
 | `archive/paper_A_repro.zip` | NOT a journal upload: the slim archive that the owner uploads to Zenodo (`research/ZENODO_GUIDE.md`) |
