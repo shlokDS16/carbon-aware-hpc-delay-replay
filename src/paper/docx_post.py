@@ -455,6 +455,41 @@ def fix_text(root, stats):
     stats["dashes_replaced"] = n_dash
 
 
+JUSTIFY_STYLES = {"BodyText", "FirstParagraph", None}   # None: unstyled list items (contributions, data sources)
+
+
+def justify_body(body, stats):
+    """Owner rule (D0053): justify the running text under headings, from the first top-level heading (Abstract) up to
+    the References heading. Only direct children of w:body, so table cells and algorithm boxes keep their alignment.
+    Skipped: the title/author block before the Abstract, captions, figures, references, empty spacer paragraphs and
+    display equations (a direct m:oMathPara, or the centre/right tab stops that fix_equations writes)."""
+    n = 0
+    started = False
+    for p in body.findall(q("w:p")):
+        ppr = p.find(q("w:pPr"))
+        st = ppr.find(q("w:pStyle")).get(q("w:val")) if ppr is not None and ppr.find(q("w:pStyle")) is not None else None
+        text = "".join(t.text or "" for t in p.iter(q("w:t"))).strip()
+        if st == "Heading1":
+            if text == "References":
+                break
+            started = True
+            continue
+        if not started or st not in JUSTIFY_STYLES or not text:
+            continue
+        if p.find(q("m:oMathPara")) is not None or (ppr is not None and ppr.find(q("w:tabs")) is not None):
+            continue
+        if ppr is None:
+            ppr = etree.Element(q("w:pPr"))
+            p.insert(0, ppr)
+        for ex in ppr.findall(q("w:jc")):
+            ppr.remove(ex)
+        jc = etree.Element(q("w:jc"))
+        jc.set(q("w:val"), "both")
+        insert_in_order(ppr, jc, PPR_ORDER)
+        n += 1
+    stats["paragraphs_justified"] = n
+
+
 def post(raw, out, meta, title):
     stats = {}
     shutil.copyfile(raw, out)
@@ -468,6 +503,7 @@ def post(raw, out, meta, title):
             fix_equations(body, stats)
             fix_tables(body, meta, stats)
             float_figures(body, stats)
+            justify_body(body, stats)
             fix_text(root, stats)
             data = etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
         elif item.filename in ("word/footnotes.xml", "word/endnotes.xml", "word/comments.xml"):
