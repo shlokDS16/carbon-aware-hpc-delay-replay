@@ -201,6 +201,10 @@ def main(refresh):
         with open(os.path.join(JOURNAL, fn), encoding="utf-8-sig", newline="") as f:
             for r in csv.DictReader(f):
                 key, doi = r["key"].strip(), r["doi"].strip()
+                if key in ("schlomer2014",):
+                    # revision 3 (A55): the Crossref record has no authors; the entry is kept in paper/references_manual.bib
+                    log.append([key, fn, "skip", "manual entry in references_manual.bib (IPCC AR5 Annex III, official citation)"])
+                    continue
                 if doi.startswith("http") and any(e["key"] == key for e in EXTRA):
                     log.append([key, fn, "skip", "web page; entry built from the opened page (EXTRA)"])
                     continue
